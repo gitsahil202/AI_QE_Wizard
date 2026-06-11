@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aiqe-risk-scope.schema.json",
+  "title": "AIQE Stage 1 Output — Risk Scope",
+  "type": "object",
+  "required": ["version", "workspace", "application_profile", "selected_risks", "excluded_risks", "generated_at"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "workspace": { "type": "string" },
+    "application_profile": {
+      "type": "object",
+      "required": ["type", "domain", "depth"],
+      "properties": {
+        "type": { "type": "string", "enum": ["RAG", "chatbot", "QA", "code-gen", "agent", "multimodal"] },
+        "domain": { "type": "string", "enum": ["healthcare", "finance", "legal", "education", "general"] },
+        "depth": { "type": "string", "enum": ["quick", "standard", "comprehensive"] }
+      }
+    },
+    "selected_risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "dimension", "sub_dimension", "priority", "what_could_go_wrong"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "dimension": { "type": "string" },
+          "sub_dimension": { "type": "string" },
+          "priority": { "type": "string", "enum": ["Critical", "High", "Medium", "Low", "Informational"] },
+          "what_could_go_wrong": { "type": "string" }
+        }
+      }
+    },
+    "excluded_risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "reason"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "generated_at": { "type": "string", "format": "date-time" }
+  }
+}

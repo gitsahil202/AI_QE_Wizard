@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aiqe-eval-results.schema.json",
+  "title": "AIQE Evaluation Results",
+  "type": "object",
+  "required": ["version", "run_id", "timestamp", "workspace", "results", "summary"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "workspace": { "type": "string" },
+    "config_hash": { "type": "string" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk_id", "metric_name", "framework", "score", "threshold", "passed"],
+        "properties": {
+          "risk_id": { "type": "string" },
+          "metric_name": { "type": "string" },
+          "framework": { "type": "string" },
+          "score": { "type": "number" },
+          "threshold": { "type": "number" },
+          "passed": { "type": "boolean" },
+          "delta_from_threshold": { "type": "number" },
+          "details": {
+            "type": "object",
+            "properties": {
+              "test_cases_total": { "type": "integer" },
+              "test_cases_passed": { "type": "integer" },
+              "test_cases_failed": { "type": "integer" },
+              "failed_cases": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "raw_output_file": { "type": "string" }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["total_metrics", "passed", "failed"],
+      "properties": {
+        "total_metrics": { "type": "integer" },
+        "passed": { "type": "integer" },
+        "failed": { "type": "integer" },
+        "dimensions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "passed": { "type": "integer" },
+              "failed": { "type": "integer" },
+              "total": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "python_version": { "type": "string" },
+        "frameworks_versions": { "type": "object", "additionalProperties": { "type": "string" } },
+        "app_url": { "type": "string" },
+        "judge_model": { "type": "string" }
+      }
+    }
+  }
+}

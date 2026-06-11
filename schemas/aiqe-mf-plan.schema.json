@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aiqe-mf-plan.schema.json",
+  "title": "AIQE Stage 2 Output — Metrics & Framework Plan",
+  "type": "object",
+  "required": ["version", "metrics", "required_frameworks", "dedup_analysis", "generated_at"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk_id", "metric_name", "framework", "threshold_recommended", "dataset_template", "llm_as_judge", "source", "license"],
+        "properties": {
+          "risk_id": { "type": "string" },
+          "metric_name": { "type": "string" },
+          "metric_class": { "type": ["string", "null"] },
+          "framework": { "type": "string" },
+          "pip_package": { "type": ["string", "null"] },
+          "threshold_recommended": { "type": "number" },
+          "threshold_source": { "type": "string" },
+          "dataset_template": { "type": "string" },
+          "llm_as_judge": { "type": "boolean" },
+          "judge_model": { "type": "string" },
+          "source": { "type": "string", "enum": ["catalog", "web", "custom"] },
+          "license": { "type": "string" }
+        }
+      }
+    },
+    "custom_utilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "source", "path", "covers_risks"],
+        "properties": {
+          "name": { "type": "string" },
+          "source": { "type": "string", "enum": ["dev-team", "workspace"] },
+          "path": { "type": "string" },
+          "covers_risks": { "type": "array", "items": { "type": "string" } },
+          "integration_notes": { "type": "string" }
+        }
+      }
+    },
+    "required_frameworks": { "type": "array", "items": { "type": "string" } },
+    "optional_frameworks": { "type": "array", "items": { "type": "string" } },
+    "dedup_analysis": {
+      "type": "object",
+      "properties": {
+        "overlapping_coverage": { "type": "array" },
+        "conflicts": { "type": "array" },
+        "consolidation_summary": {
+          "type": "object",
+          "properties": {
+            "total_frameworks_before_dedup": { "type": "integer" },
+            "total_frameworks_after_dedup": { "type": "integer" },
+            "frameworks_dropped": { "type": "array", "items": { "type": "string" } },
+            "custom_utilities_integrated": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "generated_at": { "type": "string", "format": "date-time" }
+  }
+}

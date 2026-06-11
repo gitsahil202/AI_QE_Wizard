@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aiqe-config.schema.json",
+  "title": "AIQE Stage 3 Output — Master Configuration",
+  "type": "object",
+  "required": ["version", "workspace", "app_profile", "evaluations", "environment", "eval_output_dir", "history_file", "generated_at"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "string" },
+    "workspace": { "type": "string" },
+    "app_profile": {
+      "type": "object",
+      "required": ["type", "domain"],
+      "properties": {
+        "type": { "type": "string" },
+        "domain": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk_id", "metric_name", "framework", "threshold", "threshold_rationale", "threshold_source", "script", "dataset", "run_command"],
+        "properties": {
+          "risk_id": { "type": "string" },
+          "metric_name": { "type": "string" },
+          "framework": { "type": "string" },
+          "threshold": { "type": "number" },
+          "threshold_rationale": { "type": "string" },
+          "threshold_source": { "type": "string", "enum": ["application-aware", "industry", "matrix-default", "history-informed", "user-override"] },
+          "matrix_default": { "type": "number" },
+          "industry_reference": { "type": ["string", "null"] },
+          "user_override": { "type": ["number", "null"] },
+          "script": { "type": "string" },
+          "dataset": { "type": "string" },
+          "judge_model": { "type": ["string", "null"] },
+          "run_command": { "type": "string" }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "env_file": { "type": "string" },
+        "required_vars": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "eval_output_dir": { "type": "string" },
+    "history_file": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "aiqe-rag-dataset.schema.json",
+  "title": "AIQE RAG Evaluation Dataset",
+  "description": "Schema for RAG-type evaluation datasets used by DeepEval, Ragas, and similar frameworks",
+  "type": "object",
+  "required": ["entries"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["input"],
+        "properties": {
+          "_generated": { "type": "boolean", "description": "True if this entry was synthetically generated" },
+          "_generator": { "type": "string" },
+          "_timestamp": { "type": "string", "format": "date-time" },
+          "_note": { "type": "string" },
+          "input": { "type": "string", "description": "The user query or question" },
+          "actual_output": { "type": "string", "description": "The model's actual response (filled at eval time)" },
+          "expected_output": { "type": "string", "description": "The expected/gold-standard response" },
+          "context": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Ground truth context passages"
+          },
+          "retrieval_context": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Context passages retrieved by the RAG pipeline (filled at eval time)"
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional tags for filtering and grouping"
+          }
+        }
+      }
+    }
+  }
+}
